@@ -1,0 +1,259 @@
+/* 🎨 EDUAI PREMIUM DESIGN SYSTEM — HAAD EDITION */
+:root {
+    --color-bg: #030303;
+    --color-card: #0a0a0a;
+    --color-primary: #00FF66;
+    --color-text: #ffffff;
+    --color-text-dim: #94a3b8;
+    --color-border: rgba(255, 255, 255, 0.08);
+    --font-main: 'Plus Jakarta Sans', sans-serif;
+    --transition: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body.landing-body {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-main);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* 🧭 PREMIUM NAV */
+.premium-nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(3, 3, 3, 0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--color-border);
+    padding: 20px 0;
+}
+
+.nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #fff;
+    font-weight: 800;
+    font-size: 22px;
+}
+
+.logo-box {
+    width: 40px;
+    height: 40px;
+    background: var(--color-primary);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #000;
+    font-weight: 900;
+}
+
+.nav-links { display: flex; gap: 40px; }
+.nav-links a { text-decoration: none; color: var(--color-text-dim); font-size: 14px; font-weight: 600; transition: 0.3s; }
+.nav-links a:hover { color: var(--color-primary); }
+
+.nav-actions { display: flex; align-items: center; gap: 24px; }
+.btn-text { color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; }
+.btn-glow {
+    background: var(--color-primary);
+    color: #000;
+    padding: 12px 28px;
+    border-radius: 100px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    box-shadow: 0 0 20px rgba(0, 255, 102, 0.3);
+    transition: 0.3s;
+}
+.btn-glow:hover { transform: scale(1.05); box-shadow: 0 0 30px rgba(0, 255, 102, 0.5); }
+
+/* 🚀 HERO HAAD EDITION */
+.hero-haad {
+    padding-top: 180px;
+    padding-bottom: 120px;
+    position: relative;
+    text-align: center;
+    background: radial-gradient(circle at center, rgba(0, 255, 102, 0.05), transparent 70%);
+}
+
+.version-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--color-border);
+    padding: 8px 16px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--color-text-dim);
+    margin-bottom: 40px;
+}
+
+.version-badge span { color: var(--color-primary); }
+
+.hero-title {
+    font-size: clamp(48px, 8vw, 120px);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -4px;
+    margin-bottom: 32px;
+}
+
+.text-gradient {
+    color: var(--color-primary);
+    filter: drop-shadow(0 0 30px rgba(0, 255, 102, 0.2));
+}
+
+.hero-desc {
+    max-width: 700px;
+    margin: 0 auto 60px;
+    font-size: 18px;
+    color: var(--color-text-dim);
+    line-height: 1.8;
+}
+
+.hero-stats {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 60px;
+    margin-top: 80px;
+    background: rgba(255,255,255,0.02);
+    padding: 40px;
+    border: 1px solid var(--color-border);
+    border-radius: 30px;
+    backdrop-filter: blur(10px);
+}
+
+.stat-item span { font-size: 13px; font-weight: 700; color: var(--color-text-dim); text-transform: uppercase; letter-spacing: 1px; }
+.stat-item h2 { font-size: 48px; font-weight: 800; margin-top: 8px; }
+.stat-divider { width: 1px; height: 80px; background: var(--color-border); }
+
+/* 👨‍🏫 MENTORS CARDS */
+.mentors-section { padding: 120px 0; }
+.container { max-width: 1300px; margin: 0 auto; padding: 0 40px; }
+.section-title { font-size: 48px; font-weight: 800; margin-bottom: 80px; text-align: center; }
+.text-green { color: var(--color-primary); }
+
+.mentor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+}
+
+.mentor-card {
+    background: var(--color-primary);
+    border-radius: 20px;
+    overflow: hidden;
+    padding: 12px;
+    transition: 0.4s var(--transition);
+}
+
+.mentor-img {
+    height: 400px;
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.mentor-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1);
+    transition: 0.6s;
+}
+
+.mentor-card:hover .mentor-img img { filter: grayscale(0); transform: scale(1.05); }
+
+.mentor-info {
+    padding: 30px 20px;
+    color: #000;
+}
+
+.mentor-info h3 { font-size: 28px; font-weight: 800; margin-bottom: 4px; }
+.mentor-info p { font-weight: 700; font-size: 14px; margin-bottom: 20px; opacity: 0.8; }
+.quote { display: block; font-size: 14px; font-style: italic; font-weight: 600; line-height: 1.4; border-top: 1px solid rgba(0,0,0,0.1); padding-top: 20px; }
+
+/* 📱 APP & MOCKUP */
+.app-section { padding: 120px 0; background: #000; }
+.app-container { max-width: 1300px; margin: 0 auto; padding: 0 40px; display: flex; align-items: center; gap: 80px; }
+
+.app-text { flex: 1.2; }
+.app-title { font-size: 64px; font-weight: 800; line-height: 1; margin-bottom: 32px; }
+.app-text p { font-size: 18px; color: var(--color-text-dim); margin-bottom: 48px; }
+
+.download-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.dl-btn {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #111;
+    border: 1px solid var(--color-border);
+    padding: 16px 24px;
+    border-radius: 14px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.dl-btn:hover { background: #1a1a1a; border-color: #fff; }
+.dl-btn img { width: 24px; }
+
+.app-mockup { flex: 0.8; position: relative; }
+.iphone-frame {
+    width: 320px;
+    height: 650px;
+    background: #111;
+    border-radius: 50px;
+    border: 12px solid #222;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 40px 100px rgba(0, 255, 102, 0.1);
+}
+
+.iphone-screen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 🗺️ FOOTER */
+.premium-footer { padding: 60px 0; border-top: 1px solid var(--color-border); text-align: center; }
+.footer-bottom p { font-size: 13px; color: var(--color-text-dim); }
+
+/* 📱 MOBILE */
+@media (max-width: 1024px) {
+    .hero-title { font-size: 60px; }
+    .mentor-grid { grid-template-columns: 1fr; }
+    .hero-stats { flex-direction: column; gap: 40px; }
+    .stat-divider { width: 100%; height: 1px; }
+    .app-container { flex-direction: column; text-align: center; }
+}

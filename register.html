@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduAI — Ro'yxatdan O'tish</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css?v=21.5">
+    <link rel="stylesheet" href="premium.css?v=21.5">
+    <style>
+        body.register-premium {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .register-wrap {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            max-width: 1100px;
+            width: 100%;
+            min-height: 640px;
+            background: rgba(15, 15, 18, 0.55);
+            backdrop-filter: blur(30px) saturate(180%);
+            -webkit-backdrop-filter: blur(30px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), 0 0 60px rgba(255, 61, 0, 0.08);
+            position: relative;
+            z-index: 5;
+        }
+
+        .register-wrap::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 32px;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.18), transparent 40%, transparent 60%, rgba(255,61,0,0.25));
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        /* LEFT SIDE — VISUAL */
+        .register-left {
+            position: relative;
+            padding: 56px 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: radial-gradient(circle at 20% 20%, rgba(255, 61, 0, 0.18) 0%, transparent 60%),
+                        radial-gradient(circle at 80% 80%, rgba(124, 58, 237, 0.15) 0%, transparent 60%);
+            overflow: hidden;
+        }
+
+        .register-left::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+            mask-image: radial-gradient(circle at center, #000 0%, transparent 70%);
+            -webkit-mask-image: radial-gradient(circle at center, #000 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .register-orb {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 280px; height: 280px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 61, 0, 0.4) 0%, rgba(255, 61, 0, 0.1) 40%, transparent 70%);
+            filter: blur(20px);
+            animation: orb-pulse 5s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes orb-pulse {
+            0%,100% { transform: translate(-50%,-50%) scale(1); opacity: 0.7; }
+            50%     { transform: translate(-50%,-50%) scale(1.15); opacity: 1; }
+        }
+
+        .register-ring {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            border: 1px solid rgba(255, 61, 0, 0.18);
+            pointer-events: none;
+        }
+        .register-ring.r1 { width: 280px; height: 280px; animation: spin-slow 25s linear infinite; }
+        .register-ring.r2 { width: 380px; height: 380px; border-style: dashed; animation: spin-slow 35s linear infinite reverse; }
+        .register-ring.r3 { width: 480px; height: 480px; border-color: rgba(255,61,0,0.08); animation: spin-slow 45s linear infinite; }
+
+        @keyframes spin-slow {
+            to { transform: translate(-50%,-50%) rotate(360deg); }
+        }
+
+        .reg-orbit-dot {
+            position: absolute;
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background: #ff3d00;
+            box-shadow: 0 0 15px #ff3d00;
+            top: 50%; left: 50%;
+        }
+        .reg-orbit-dot.d1 { animation: orbit-1 8s linear infinite; }
+        .reg-orbit-dot.d2 { animation: orbit-2 12s linear infinite; width: 8px; height: 8px; background: #fff; box-shadow: 0 0 12px #fff; }
+        .reg-orbit-dot.d3 { animation: orbit-3 15s linear infinite; width: 6px; height: 6px; background: #ff8a50; }
+
+        @keyframes orbit-1 { from { transform: translate(-50%,-50%) rotate(0deg) translateX(140px) rotate(0deg); } to { transform: translate(-50%,-50%) rotate(360deg) translateX(140px) rotate(-360deg); } }
+        @keyframes orbit-2 { from { transform: translate(-50%,-50%) rotate(120deg) translateX(190px) rotate(-120deg); } to { transform: translate(-50%,-50%) rotate(480deg) translateX(190px) rotate(-480deg); } }
+        @keyframes orbit-3 { from { transform: translate(-50%,-50%) rotate(240deg) translateX(240px) rotate(-240deg); } to { transform: translate(-50%,-50%) rotate(600deg) translateX(240px) rotate(-600deg); } }
+
+        .reg-logo {
+            position: relative;
+            z-index: 3;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 22px;
+            font-weight: 800;
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+        .reg-logo .logo-dot {
+            width: 12px; height: 12px;
+            border-radius: 50%;
+            background: var(--c-red);
+            box-shadow: 0 0 15px var(--c-red);
+        }
+        .reg-logo .logo-accent { color: var(--c-red); }
+
+        .reg-visual-text {
+            position: relative;
+            z-index: 3;
+        }
+        .reg-visual-title {
+            font-size: 36px;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -1.5px;
+            color: #fff;
+            margin-bottom: 16px;
+        }
+        .reg-visual-title .grad {
+            background: linear-gradient(135deg, #ff3d00, #ff8a50);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .reg-visual-desc {
+            font-size: 14px;
+            color: rgba(255,255,255,0.65);
+            line-height: 1.7;
+            max-width: 360px;
+            margin-bottom: 28px;
+        }
+
+        .reg-features {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            position: relative;
+            z-index: 3;
+        }
+        .reg-feat {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            color: rgba(255,255,255,0.85);
+        }
+        .reg-feat .check {
+            width: 22px; height: 22px;
+            border-radius: 50%;
+            background: rgba(255, 61, 0, 0.15);
+            border: 1px solid rgba(255, 61, 0, 0.4);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--c-red);
+            flex-shrink: 0;
+        }
+
+        /* RIGHT SIDE — FORM */
+        .register-right {
+            padding: 56px 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .back-link {
+            position: absolute;
+            top: 24px;
+            right: 28px;
+            font-size: 12px;
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.2s;
+        }
+        .back-link:hover { color: #fff; }
+
+        .reg-form-head {
+            margin-bottom: 32px;
+        }
+        .reg-form-head h1 {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+        .reg-form-head p {
+            font-size: 14px;
+            color: rgba(255,255,255,0.55);
+        }
+
+        /* Role Tabs */
+        .role-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 6px;
+            padding: 6px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 14px;
+            margin-bottom: 24px;
+        }
+        .role-tab {
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            color: rgba(255,255,255,0.55);
+            border-radius: 10px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            position: relative;
+        }
+        .role-tab input { display: none; }
+        .role-tab:hover { color: #fff; }
+        .role-tab.active {
+            background: linear-gradient(135deg, #ff3d00, #ff8a50);
+            color: #fff;
+            box-shadow: 0 6px 20px rgba(255, 61, 0, 0.35);
+        }
+        .role-tab svg { width: 14px; height: 14px; }
+
+        /* Form Fields */
+        .form-field {
+            margin-bottom: 16px;
+            position: relative;
+        }
+        .form-field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: rgba(255,255,255,0.55);
+            margin-bottom: 8px;
+            letter-spacing: 0.3px;
+        }
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            font-size: 14px;
+            font-family: inherit;
+            color: #fff;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            transition: all 0.3s;
+            outline: none;
+        }
+        .form-input::placeholder { color: rgba(255,255,255,0.3); }
+        .form-input:hover { border-color: rgba(255,255,255,0.15); }
+        .form-input:focus {
+            border-color: rgba(255, 61, 0, 0.5);
+            background: rgba(255, 61, 0, 0.05);
+            box-shadow: 0 0 0 4px rgba(255, 61, 0, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .pass-hint {
+            font-size: 11px;
+            color: rgba(255,255,255,0.35);
+            margin-left: 6px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, #ff3d00, #ff8a50);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 10px 30px rgba(255, 61, 0, 0.35), inset 0 1px 0 rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+            transition: left 0.5s;
+        }
+        .submit-btn:hover::before { left: 100%; }
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(255, 61, 0, 0.5);
+        }
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .terms {
+            text-align: center;
+            font-size: 12px;
+            color: rgba(255,255,255,0.4);
+            margin-top: 18px;
+        }
+        .terms a { color: #ff8a50; text-decoration: none; }
+        .terms a:hover { text-decoration: underline; }
+
+        .form-error {
+            font-size: 12px;
+            color: #ef4444;
+            text-align: center;
+            margin-top: 12px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .form-error.show { opacity: 1; }
+
+        /* Mobile */
+        @media (max-width: 900px) {
+            .register-wrap {
+                grid-template-columns: 1fr;
+                min-height: auto;
+            }
+            .register-left {
+                padding: 36px 28px;
+                min-height: 280px;
+            }
+            .register-right {
+                padding: 36px 28px;
+            }
+            .reg-visual-title { font-size: 28px; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body class="register-premium">
+
+    <!-- MESH BG -->
+    <div class="mesh-bg">
+        <div class="mesh-blob b1"></div>
+        <div class="mesh-blob b2"></div>
+        <div class="mesh-blob b3"></div>
+        <div class="mesh-blob b4"></div>
+    </div>
+
+    <!-- Custom cursor -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <div class="register-wrap">
+        <!-- LEFT: Visual -->
+        <div class="register-left">
+            <div class="register-ring r3"></div>
+            <div class="register-ring r2"></div>
+            <div class="register-ring r1"></div>
+            <div class="register-orb"></div>
+            <div class="reg-orbit-dot d1"></div>
+            <div class="reg-orbit-dot d2"></div>
+            <div class="reg-orbit-dot d3"></div>
+
+            <a href="index.html" class="reg-logo">
+                <span class="logo-dot"></span>
+                Edu<span class="logo-accent">AI</span>
+            </a>
+
+            <div class="reg-visual-text">
+                <h2 class="reg-visual-title">
+                    Aql ortida<br>
+                    <span class="grad">aql turibdi.</span>
+                </h2>
+                <p class="reg-visual-desc">
+                    AI mentor, real-vaqt tahlil va shaxsiy o'quv reja — hammasi bir platformada.
+                </p>
+
+                <div class="reg-features">
+                    <div class="reg-feat">
+                        <span class="check">
+                            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3">
+                                <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        24/7 AI Mentor yordami
+                    </div>
+                    <div class="reg-feat">
+                        <span class="check">
+                            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3">
+                                <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        Shaxsiy o'quv rejasi
+                    </div>
+                    <div class="reg-feat">
+                        <span class="check">
+                            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3">
+                                <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        120+ kurs · barchasi bepul
+                    </div>
+                    <div class="reg-feat">
+                        <span class="check">
+                            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3">
+                                <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        Real-vaqt analitika
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: Form -->
+        <div class="register-right">
+            <a href="index.html" class="back-link">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Bosh sahifaga
+            </a>
+
+            <div class="reg-form-head">
+                <h1>Akkaunt yarating</h1>
+                <p>Aqlli ta'lim platformasiga qo'shiling.</p>
+            </div>
+
+            <!-- Role tabs -->
+            <div class="role-tabs">
+                <label class="role-tab active" data-role="student" onclick="selectRole('student')">
+                    <input type="radio" name="role" value="student" checked>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 14l9-5-9-5-9 5 9 5z" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    O'quvchi
+                </label>
+                <label class="role-tab" data-role="teacher" onclick="selectRole('teacher')">
+                    <input type="radio" name="role" value="teacher">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Ustoz
+                </label>
+                <label class="role-tab" data-role="parent" onclick="selectRole('parent')">
+                    <input type="radio" name="role" value="parent">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Ota-ona
+                </label>
+            </div>
+
+            <form id="registerForm">
+                <div class="form-field">
+                    <label>To'liq Ism</label>
+                    <input type="text" id="regName" class="form-input" placeholder="Nursulton Alimov" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-field">
+                        <label>Telefon</label>
+                        <input type="tel" id="regPhone" class="form-input" placeholder="+998 90 123 45 67">
+                    </div>
+                    <div class="form-field">
+                        <label>Email</label>
+                        <input type="email" id="regEmail" class="form-input" placeholder="user@edu.uz">
+                    </div>
+                </div>
+
+                <div class="form-field">
+                    <label>Parol <span class="pass-hint">(min 8 belgi)</span></label>
+                    <input type="password" id="regPass" class="form-input" placeholder="••••••••" minlength="8" required>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <span>Akkaunt yaratish</span>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+
+                <div class="form-error" id="formError"></div>
+
+                <p class="terms">
+                    Davom etish orqali siz EduAI'ning <a href="#">Foydalanish shartlari</a> ga rozisiz
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Role selector
+        function selectRole(role) {
+            document.querySelectorAll('.role-tab').forEach(tab => {
+                if (tab.dataset.role === role) {
+                    tab.classList.add('active');
+                    tab.querySelector('input').checked = true;
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+        }
+
+        // Custom cursor
+        const dot = document.getElementById('cursorDot');
+        const ring = document.getElementById('cursorRing');
+        if (dot && ring && window.matchMedia('(pointer: fine)').matches) {
+            let mx = 0, my = 0, rx = 0, ry = 0;
+            window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+            function loop() {
+                rx += (mx - rx) * 0.18;
+                ry += (my - ry) * 0.18;
+                dot.style.transform = `translate(${mx}px, ${my}px)`;
+                ring.style.transform = `translate(${rx}px, ${ry}px)`;
+                requestAnimationFrame(loop);
+            }
+            loop();
+            document.querySelectorAll('a, button, input, .role-tab').forEach(el => {
+                el.addEventListener('mouseenter', () => ring.classList.add('hover'));
+                el.addEventListener('mouseleave', () => ring.classList.remove('hover'));
+            });
+        }
+    </script>
+    <script src="script.js?v=21.5"></script>
+</body>
+</html>

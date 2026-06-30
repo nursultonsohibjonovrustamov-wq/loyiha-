@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduAI — Kelajak Ta'lim Platformasi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css?v=21.5">
+    <link rel="stylesheet" href="premium.css?v=21.5">
+</head>
+<body class="premium-body">
+
+    <!-- ═════════════════════════════════════════
+         MESH GRADIENT BACKGROUND
+         ═════════════════════════════════════════ -->
+    <div class="mesh-bg">
+        <div class="mesh-blob b1"></div>
+        <div class="mesh-blob b2"></div>
+        <div class="mesh-blob b3"></div>
+        <div class="mesh-blob b4"></div>
+    </div>
+
+    <!-- Particle canvas (floating dots) -->
+    <canvas id="particleCanvas" class="particle-canvas"></canvas>
+
+    <!-- Custom cursor -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- Scroll progress bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- ═════════════════════════════════════════
+         NAVIGATION (Glass)
+         ═════════════════════════════════════════ -->
+    <nav class="nav-premium" id="navPremium">
+        <a href="index.html" class="nav-logo">
+            <span class="logo-mark">
+                <svg viewBox="0 0 24 24" fill="none" width="22" height="22">
+                    <path d="M12 2L2 7v10l10 5 10-5V7l-10-5z" stroke="#ff3d00" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M2 7l10 5 10-5M12 12v10" stroke="#ff3d00" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+            </span>
+            Edu<span class="logo-accent">AI</span>
+        </a>
+
+        <div class="nav-center">
+            <a href="#home" class="nav-link active">Bosh Sahifa</a>
+            <a href="#features" class="nav-link">Xizmatlar</a>
+            <a href="#about" class="nav-link">Biz Haqimizda</a>
+            <a href="#partners" class="nav-link">Hamkorlar</a>
+        </div>
+
+        <div class="nav-actions">
+            <a href="register.html" class="btn-magnetic btn-ghost">Kirish</a>
+            <a href="register.html" class="btn-magnetic btn-primary-gradient">
+                Boshlash
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+        </div>
+    </nav>
+
+    <!-- ═════════════════════════════════════════
+         HERO SECTION (3D Orb)
+         ═════════════════════════════════════════ -->
+    <section id="home" class="hero-premium">
+        <div class="hero-content-wrap">
+            <!-- LEFT: Text -->
+            <div class="hero-text">
+                <div class="hero-badge" data-reveal>
+                    <span class="badge-dot"></span>
+                    <span class="badge-text">AI-Driven Education Platform · v20.0</span>
+                </div>
+
+                <h1 class="hero-headline" data-reveal data-reveal-delay="100">
+                    Ta'limni
+                    <span class="headline-line">AI bilan</span>
+                    <span class="headline-gradient">yangi darajaga.</span>
+                </h1>
+
+                <p class="hero-sub" data-reveal data-reveal-delay="200">
+                    EduAI — sun'iy intellekt yordamida shaxsiy tahlillar, real-vaqtdagi progress va professional mentorlik. Bilimingizni yangi bosqichga olib chiqing.
+                </p>
+
+                <div class="hero-cta" data-reveal data-reveal-delay="300">
+                    <a href="register.html" class="btn-magnetic btn-primary-gradient btn-lg">
+                        <span>Boshlash</span>
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                    <a href="#features" class="btn-magnetic btn-glass btn-lg">
+                        <span class="btn-play-icon">
+                            <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                        </span>
+                        <span>Demo Ko'rish</span>
+                    </a>
+                </div>
+
+                <!-- Stat cards with progress bars -->
+                <div class="hero-stats-grid" data-reveal data-reveal-delay="400">
+                    <div class="stat-glass tilt-3d">
+                        <div class="stat-glass-label">Faol O'quvchilar</div>
+                        <div class="stat-glass-value" data-counter="45000" data-suffix="K+">0</div>
+                        <div class="stat-glass-bar"><div class="bar-fill" data-width="85"></div></div>
+                    </div>
+                    <div class="stat-glass tilt-3d">
+                        <div class="stat-glass-label">AI Aniqligi</div>
+                        <div class="stat-glass-value" data-counter="99" data-suffix=".2%">0</div>
+                        <div class="stat-glass-bar"><div class="bar-fill" data-width="99"></div></div>
+                    </div>
+                    <div class="stat-glass tilt-3d">
+                        <div class="stat-glass-label">Global Reyting</div>
+                        <div class="stat-glass-value" data-counter="12" data-prefix="#">0</div>
+                        <div class="stat-glass-bar"><div class="bar-fill" data-width="92"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: 3D Visual -->
+            <div class="hero-visual-3d">
+                <!-- Three.js mount point -->
+                <div id="threeOrb" class="three-orb"></div>
+
+                <!-- Floating glass cards around orb -->
+                <div class="float-chip chip-1">
+                    <div class="chip-icon" style="background:linear-gradient(135deg,#ff3d00,#ff8a50);">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2">
+                            <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="chip-text">
+                        <div class="chip-title">AI Mentor</div>
+                        <div class="chip-sub">24/7 Online</div>
+                    </div>
+                </div>
+
+                <div class="float-chip chip-2">
+                    <div class="chip-icon" style="background:linear-gradient(135deg,#7c3aed,#a855f7);">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2">
+                            <path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="chip-text">
+                        <div class="chip-title">98.5%</div>
+                        <div class="chip-sub">Muvaffaqiyat</div>
+                    </div>
+                </div>
+
+                <div class="float-chip chip-3">
+                    <div class="chip-icon" style="background:linear-gradient(135deg,#06b6d4,#3b82f6);">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2">
+                            <path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="chip-text">
+                        <div class="chip-title">3x Tezroq</div>
+                        <div class="chip-sub">O'rganish</div>
+                    </div>
+                </div>
+
+                <div class="float-chip chip-4">
+                    <div class="chip-icon" style="background:linear-gradient(135deg,#f59e0b,#ef4444);">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2">
+                            <path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.783-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="chip-text">
+                        <div class="chip-title">120+</div>
+                        <div class="chip-sub">Kurslar</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll hint -->
+        <div class="scroll-hint">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+            <span>Pastga aylantiring</span>
+        </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════
+         MARQUEE — Live Stats
+         ═════════════════════════════════════════ -->
+    <section class="marquee-section">
+        <div class="marquee-track">
+            <span class="marquee-item">★ Smart Learning</span>
+            <span class="marquee-dot">●</span>
+            <span class="marquee-item">★ AI Mentor 24/7</span>
+            <span class="marquee-dot">●</span>
+            <span class="marquee-item">★ Real-time Analytics</span>
+            <span class="marquee-dot">●</span>
+            <span class="marquee-item">★ Personal Growth</span>
+            <span class="marquee-dot">●</span>
+            <span class="marquee-item">★ Gamification</span>
+            <span class="marquee-dot">●</span>
+            <span class="marquee-item">★ Live Sessions</span>
+            <span class="marquee-dot">●</span>
+            <!-- duplicate -->
+            <span class="marquee-item">★ Smart Learning</span>
+            <span class="marquee-dot">●</span>
+            <span class="marquee-item">★ AI Mentor 24/7</span>
+            <span class="marquee-dot">●</span>
+            <span class="marquee-item">★ Real-time Analytics</span>
+            <span class="marquee-dot">●</span>
+            <span class="marquee-item">★ Personal Growth</span>
+            <span class="marquee-dot">●</span>
+            <span class="marquee-item">★ Gamification</span>
+            <span class="marquee-dot">●</span>
+            <span class="marquee-item">★ Live Sessions</span>
+            <span class="marquee-dot">●</span>
+        </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════
+         FEATURES — Premium Cards
+         ═════════════════════════════════════════ -->
+    <section id="features" class="features-premium">
+        <div class="section-head" data-reveal>
+            <div class="section-eyebrow">
+                <span class="eyebrow-dot"></span> Xizmatlar
+            </div>
+            <h2 class="section-title-xl">
+                Ta'limni <span class="text-grad-orange">kuchli</span> qiladigan<br>
+                <span class="text-grad-multi">aql tizimlari</span>
+            </h2>
+            <p class="section-sub">
+                Har bir o'quvchi uchun shaxsiy yondashuv. AI mentorlik, real-vaqt tahlil va o'yin elementlari bilan.
+            </p>
+        </div>
+
+        <div class="features-grid">
+            <article class="feature-card tilt-3d" data-reveal>
+                <div class="feature-glow"></div>
+                <div class="feature-icon-3d" style="--icon-from:#ff3d00; --icon-to:#ff8a50;">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2">
+                        <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">AI Mentor</h3>
+                <p class="feature-desc">
+                    24/7 yordam beradigan shaxsiy sun'iy intellekt mentori. Har qanday fanga oid savollaringizga aniq va tushunarli javob.
+                </p>
+                <a href="register.html" class="feature-link">
+                    Sinab ko'rish
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+            </article>
+
+            <article class="feature-card tilt-3d" data-reveal data-reveal-delay="100">
+                <div class="feature-glow"></div>
+                <div class="feature-icon-3d" style="--icon-from:#7c3aed; --icon-to:#ec4899;">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2">
+                        <path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Smart Analytics</h3>
+                <p class="feature-desc">
+                    Kuchli va zaif tomonlaringizni real vaqtda tahlil qiladi. Shaxsiy o'quv rejasi avtomatik tuziladi.
+                </p>
+                <a href="register.html" class="feature-link">
+                    Sinab ko'rish
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+            </article>
+
+            <article class="feature-card tilt-3d" data-reveal data-reveal-delay="200">
+                <div class="feature-glow"></div>
+                <div class="feature-icon-3d" style="--icon-from:#f59e0b; --icon-to:#ef4444;">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2">
+                        <path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.783-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Gamification</h3>
+                <p class="feature-desc">
+                    O'yin elementlari, yutuqlar, reyting va leveling tizimi. O'rganish jarayonini quvonchli qiling.
+                </p>
+                <a href="register.html" class="feature-link">
+                    Sinab ko'rish
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+            </article>
+
+            <article class="feature-card tilt-3d" data-reveal data-reveal-delay="50">
+                <div class="feature-glow"></div>
+                <div class="feature-icon-3d" style="--icon-from:#06b6d4; --icon-to:#3b82f6;">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2">
+                        <path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Real-time Live</h3>
+                <p class="feature-desc">
+                    Jonli darslar, interaktiv mashqlar va guruh muhokamasi. O'qituvchi bilan to'g'ridan-to'g'ri bog'lanish.
+                </p>
+                <a href="register.html" class="feature-link">
+                    Sinab ko'rish
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+            </article>
+
+            <article class="feature-card tilt-3d" data-reveal data-reveal-delay="150">
+                <div class="feature-glow"></div>
+                <div class="feature-icon-3d" style="--icon-from:#10b981; --icon-to:#06b6d4;">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2">
+                        <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Adaptive Tests</h3>
+                <p class="feature-desc">
+                    Sizning darajangizga moslashadigan testlar. Har bir savol algoritm yordamida tanlanadi.
+                </p>
+                <a href="register.html" class="feature-link">
+                    Sinab ko'rish
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+            </article>
+
+            <article class="feature-card tilt-3d" data-reveal data-reveal-delay="250">
+                <div class="feature-glow"></div>
+                <div class="feature-icon-3d" style="--icon-from:#ec4899; --icon-to:#f59e0b;">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2">
+                        <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">120+ Kurslar</h3>
+                <p class="feature-desc">
+                    AI, dasturlash, matematika, fizika, ingliz tili va boshqalar. Yangi kurslar har hafta qo'shilib boradi.
+                </p>
+                <a href="register.html" class="feature-link">
+                    Sinab ko'rish
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+            </article>
+        </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════
+         ABOUT — Split with 3D scene
+         ═════════════════════════════════════════ -->
+    <section id="about" class="about-premium">
+        <div class="about-grid">
+            <div class="about-left" data-reveal>
+                <div class="section-eyebrow">
+                    <span class="eyebrow-dot"></span> Biz Haqimizda
+                </div>
+                <h2 class="section-title-lg">
+                    Biz <span class="text-grad-orange">zamonaviy</span> ta'lim tizimini yaratdik — har bir o'quvchi uchun <span class="text-grad-orange">shaxsiy</span> AI mentor.
+                </h2>
+                <p class="about-desc">
+                    Har bir o'quvchining kuchli va zaif tomonlarini aniqlash, individual o'quv rejasini tuzish va real vaqtda yordam berishga qodir tizim. Million darajadagi ma'lumot bazasi va doimo o'rganadigan algoritmlar bilan.
+                </p>
+
+                <div class="about-stats">
+                    <div class="about-stat">
+                        <div class="about-stat-num text-grad-orange">12+</div>
+                        <div class="about-stat-label">Mamlakat</div>
+                    </div>
+                    <div class="about-stat">
+                        <div class="about-stat-num text-grad-orange">45K+</div>
+                        <div class="about-stat-label">O'quvchi</div>
+                    </div>
+                    <div class="about-stat">
+                        <div class="about-stat-num text-grad-orange">99.2%</div>
+                        <div class="about-stat-label">Aniqlik</div>
+                    </div>
+                </div>
+
+                <a href="register.html" class="btn-magnetic btn-primary-gradient btn-lg" style="margin-top:32px;">
+                    <span>Loyihaga qo'shilish</span>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Right: 3D Cube World scene -->
+            <div class="about-right" data-reveal data-reveal-delay="200">
+                <div id="threeCube" class="three-cube"></div>
+
+                <!-- Floating data points -->
+                <div class="data-point dp-1">
+                    <div class="dp-dot"></div>
+                    <div class="dp-label">AI Engine</div>
+                </div>
+                <div class="data-point dp-2">
+                    <div class="dp-dot"></div>
+                    <div class="dp-label">Neural Net</div>
+                </div>
+                <div class="data-point dp-3">
+                    <div class="dp-dot"></div>
+                    <div class="dp-label">Analytics</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════
+         BENTO GRID — Premium showcase
+         ═════════════════════════════════════════ -->
+    <section class="bento-premium">
+        <div class="section-head" data-reveal>
+            <div class="section-eyebrow">
+                <span class="eyebrow-dot"></span> Imkoniyatlar
+            </div>
+            <h2 class="section-title-xl">
+                Hammasi <span class="text-grad-orange">bir platformada</span>
+            </h2>
+        </div>
+
+        <div class="bento-grid">
+            <!-- Big card: Global -->
+            <div class="bento-card bento-big tilt-3d" data-reveal>
+                <div class="bento-bg-glow"></div>
+                <div class="bento-content">
+                    <div class="bento-eyebrow">
+                        <span class="status-pulse"></span>
+                        Butun dunyo bo'ylab
+                    </div>
+                    <h3 class="bento-title">O'zbekistondan<br><span class="text-grad-orange">dunyo</span>ga</h3>
+                    <p class="bento-desc">O'quvchilarimiz 12+ mamlakatdan ta'lim olishmoqda. Geografik chegaralar yo'q.</p>
+                </div>
+
+                <!-- Globe / map dots -->
+                <div class="bento-map">
+                    <div class="map-grid"></div>
+                    <div class="map-pin pin-1"><div class="pin-pulse"></div></div>
+                    <div class="map-pin pin-2"><div class="pin-pulse"></div></div>
+                    <div class="map-pin pin-3"><div class="pin-pulse"></div></div>
+                    <div class="map-pin pin-4"><div class="pin-pulse"></div></div>
+                    <div class="map-pin pin-5"><div class="pin-pulse"></div></div>
+                    <div class="map-pin pin-6"><div class="pin-pulse"></div></div>
+                </div>
+            </div>
+
+            <!-- Stat: Rating -->
+            <div class="bento-card bento-rating tilt-3d" data-reveal data-reveal-delay="100">
+                <div class="rating-stars">
+                    <span class="rating-star">★</span>
+                    <span class="rating-star">★</span>
+                    <span class="rating-star">★</span>
+                    <span class="rating-star">★</span>
+                    <span class="rating-star">★</span>
+                </div>
+                <div class="rating-big">4.9<span class="rating-out">/5.0</span></div>
+                <div class="rating-label">120+ kurs · 45 000+ baho</div>
+            </div>
+
+            <!-- Quote -->
+            <div class="bento-card bento-quote tilt-3d" data-reveal data-reveal-delay="200">
+                <div class="quote-mark">"</div>
+                <p class="quote-body">
+                    EduAI meni o'zimga bo'lgan ishonchimni qaytardi. AI mentor har doim yonimda.
+                </p>
+                <div class="quote-author">
+                    <div class="author-avatar">N</div>
+                    <div>
+                        <div class="author-name">Nursulton</div>
+                        <div class="author-role">EduAI Asoschisi</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════
+         PARTNERS Marquee
+         ═════════════════════════════════════════ -->
+    <section id="partners" class="partners-premium">
+        <div class="section-head" data-reveal style="margin-bottom: 60px;">
+            <div class="section-eyebrow">
+                <span class="eyebrow-dot"></span> Hamkorlar
+            </div>
+            <h2 class="section-title-md">
+                Yetakchi kompaniyalar bilan <span class="text-grad-orange">birgalikda</span>
+            </h2>
+        </div>
+
+        <div class="partner-marquee">
+            <div class="partner-track">
+                <div class="partner-chip"><div class="p-icon" style="color:#4285f4;background:rgba(66,133,244,0.12);">G</div>Google</div>
+                <div class="partner-chip"><div class="p-icon" style="color:#0078d4;background:rgba(0,120,212,0.12);">M</div>Microsoft</div>
+                <div class="partner-chip"><div class="p-icon" style="color:#ff3d00;background:rgba(255,61,0,0.12);">E</div>EduAI</div>
+                <div class="partner-chip"><div class="p-icon" style="color:#34c759;background:rgba(52,199,89,0.12);">K</div>Khan Academy</div>
+                <div class="partner-chip"><div class="p-icon" style="color:#a855f7;background:rgba(168,85,247,0.12);">C</div>Coursera</div>
+                <div class="partner-chip"><div class="p-icon" style="color:#ec4899;background:rgba(236,72,153,0.12);">U</div>Udemy</div>
+                <div class="partner-chip"><div class="p-icon" style="color:#f59e0b;background:rgba(245,158,11,0.12);">D</div>Duolingo</div>
+                <div class="partner-chip"><div class="p-icon" style="color:#6366f1;background:rgba(99,102,241,0.12);">N</div>NASA</div>
+                <!-- duplicate -->
+                <div class="partner-chip"><div class="p-icon" style="color:#4285f4;background:rgba(66,133,244,0.12);">G</div>Google</div>
+                <div class="partner-chip"><div class="p-icon" style="color:#0078d4;background:rgba(0,120,212,0.12);">M</div>Microsoft</div>
+                <div class="partner-chip"><div class="p-icon" style="color:#ff3d00;background:rgba(255,61,0,0.12);">E</div>EduAI</div>
+                <div class="partner-chip"><div class="p-icon" style="color:#34c759;background:rgba(52,199,89,0.12);">K</div>Khan Academy</div>
+                <div class="partner-chip"><div class="p-icon" style="color:#a855f7;background:rgba(168,85,247,0.12);">C</div>Coursera</div>
+                <div class="partner-chip"><div class="p-icon" style="color:#ec4899;background:rgba(236,72,153,0.12);">U</div>Udemy</div>
+                <div class="partner-chip"><div class="p-icon" style="color:#f59e0b;background:rgba(245,158,11,0.12);">D</div>Duolingo</div>
+                <div class="partner-chip"><div class="p-icon" style="color:#6366f1;background:rgba(99,102,241,0.12);">N</div>NASA</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════
+         CTA — Big Call to Action
+         ═════════════════════════════════════════ -->
+    <section class="cta-premium">
+        <div class="cta-glow"></div>
+        <div class="cta-content" data-reveal>
+            <h2 class="cta-headline">
+                Kelajak ta'limini <span class="text-grad-orange">bugun</span> boshlang.
+            </h2>
+            <p class="cta-sub">
+                AI mentor sizni kutmoqda. Bepul ro'yxatdan o'ting va ta'limni yangi darajaga ko'taring.
+            </p>
+            <div class="cta-actions">
+                <a href="register.html" class="btn-magnetic btn-primary-gradient btn-xl">
+                    <span>Bepul Boshlash</span>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+                <a href="#features" class="btn-magnetic btn-glass btn-xl">
+                    <span>Ko'proq Bilish</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════
+         FOOTER
+         ═════════════════════════════════════════ -->
+    <footer class="footer-premium">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="nav-logo">
+                    <span class="logo-mark">
+                        <svg viewBox="0 0 24 24" fill="none" width="22" height="22">
+                            <path d="M12 2L2 7v10l10 5 10-5V7l-10-5z" stroke="#ff3d00" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M2 7l10 5 10-5M12 12v10" stroke="#ff3d00" stroke-width="2" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                    Edu<span class="logo-accent">AI</span>
+                </a>
+                <p class="footer-tag">Kelajak ta'lim ekotizimi. AI bilan boshqariladigan smart platform.</p>
+            </div>
+
+            <div class="footer-col">
+                <div class="footer-col-title">Platforma</div>
+                <a href="#features">Xizmatlar</a>
+                <a href="#about">Biz haqimizda</a>
+                <a href="#partners">Hamkorlar</a>
+                <a href="register.html">Ro'yxatdan o'tish</a>
+            </div>
+
+            <div class="footer-col">
+                <div class="footer-col-title">Resurslar</div>
+                <a href="#">Blog</a>
+                <a href="#">Hujjatlar</a>
+                <a href="#">Yordam</a>
+                <a href="#">API</a>
+            </div>
+
+            <div class="footer-col">
+                <div class="footer-col-title">Aloqa</div>
+                <a href="mailto:hello@eduai.uz">hello@eduai.uz</a>
+                <a href="#">Telegram</a>
+                <a href="#">Instagram</a>
+                <a href="#">YouTube</a>
+            </div>
+        </div>
+
+        <div class="footer-mega-text">
+            EduAI<span>·</span>2026
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2026 EduAI Intelligence Platform.</span>
+            <span>Built for the future of education.</span>
+        </div>
+    </footer>
+
+    <!-- ═════════════════════════════════════════
+         SCRIPTS
+         ═════════════════════════════════════════ -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+    <script src="premium.js?v=21.5"></script>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduAI Test</title>
+    <link rel="stylesheet" href="premium.css?v=21.5">
+    <style>
+        body { min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .test-box {
+            padding: 60px;
+            text-align: center;
+        }
+        h1 { font-size: 72px; margin-bottom: 20px; }
+    </style>
+</head>
+<body class="premium-body">
+    
+    <!-- Mesh Background -->
+    <div class="mesh-bg">
+        <div class="mesh-blob b1"></div>
+        <div class="mesh-blob b2"></div>
+        <div class="mesh-blob b3"></div>
+        <div class="mesh-blob b4"></div>
+    </div>
+
+    <!-- Cursor -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <div class="test-box">
+        <div class="badge-premium" style="margin-bottom: 30px;">
+            <span class="badge-dot"></span>
+            <span class="badge-text">TEST MODE ACTIVE</span>
+        </div>
+        
+        <h1 class="hero-headline">
+            <span class="headline-gradient">Premium Dizayn</span>
+        </h1>
+        
+        <p style="font-size: 18px; color: var(--text-dim); margin-bottom: 40px; max-width: 600px;">
+            Agar bu matn ko'rinsa va fon qora, gradient harakatlanayotgan bo'lsa — demak premium.css ishlayapti! ✨
+        </p>
+
+        <div style="display: flex; gap: 16px; justify-content: center;">
+            <a href="index.html" class="btn-magnetic btn-primary-gradient btn-lg">
+                <span>Asosiy Sahifa</span>
+            </a>
+            <a href="register.html" class="btn-magnetic btn-glass btn-lg">
+                <span>Register</span>
+            </a>
+        </div>
+
+        <div style="margin-top: 60px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 600px;">
+            <div class="stat-glass tilt-3d">
+                <div class="stat-glass-label">Test 1</div>
+                <div class="stat-glass-value">99%</div>
+                <div class="stat-glass-bar"><div class="bar-fill" style="width: 99%;"></div></div>
+            </div>
+            <div class="stat-glass tilt-3d">
+                <div class="stat-glass-label">Test 2</div>
+                <div class="stat-glass-value">100%</div>
+                <div class="stat-glass-bar"><div class="bar-fill" style="width: 100%;"></div></div>
+            </div>
+            <div class="stat-glass tilt-3d">
+                <div class="stat-glass-label">Test 3</div>
+                <div class="stat-glass-value">85%</div>
+                <div class="stat-glass-bar"><div class="bar-fill" style="width: 85%;"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="premium.js?v=21.5"></script>
+</body>
+</html>

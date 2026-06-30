@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>EduAI Mobile — Premium Application</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="mobile.css?v=18.0">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="mobile-app">
+
+    <header class="app-header">
+        <div class="header-left">
+            <span class="app-logo">E</span>
+            <span class="app-title">EduAI</span>
+        </div>
+        <div class="header-right">
+            <div class="notification-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                <div class="dot"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-content" id="mobileBody">
+        <section class="mobile-view active" id="view-dashboard">
+            <div class="greeting-row">
+                <h1>Salom, Nursulton! ✨</h1>
+                <p>Bugungi o'rganish rejangiz tayyor.</p>
+            </div>
+            <div class="stats-scroll">
+                <div class="mini-stat-card math">
+                    <div class="mini-icon">📐</div>
+                    <div class="mini-val">88%</div>
+                    <div class="mini-label">Matematika</div>
+                </div>
+                <div class="mini-stat-card english">
+                    <div class="mini-icon">🔤</div>
+                    <div class="mini-val">74%</div>
+                    <div class="mini-label">English</div>
+                </div>
+                <div class="mini-stat-card focus">
+                    <div class="mini-icon">⏱</div>
+                    <div class="mini-val">4.5h</div>
+                    <div class="mini-label">Focus</div>
+                </div>
+            </div>
+            <div class="ai-banner">
+                <div class="ai-head"><div class="ai-face">AI</div><span>Tavsiya</span></div>
+                <p>"Matematikadan progress yaxshi, lekin bugun biroz Fizikaga vaqt ajratishni maslahat beraman."</p>
+            </div>
+            <h2 class="sec-title">Navbatdagi darslar</h2>
+            <div class="lesson-card">
+                <div class="l-icon">M</div>
+                <div class="l-info"><h3>Algebra — Funksiyalar</h3><span>Bugun • 14:30</span></div>
+                <div class="l-status">50%</div>
+            </div>
+        </section>
+
+        <section class="mobile-view" id="view-focus">
+            <h2 class="sec-title center">Fokus Rejimi 🎯</h2>
+            <div class="mobile-timer">
+                <div class="timer-main" id="mTimerDisplay">25:00</div>
+                <div class="timer-circle-svg">
+                   <svg width="220" height="220" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" stroke="rgba(255,255,255,0.05)" stroke-width="3" fill="none"/><circle cx="50" cy="50" r="45" stroke="#6366f1" stroke-width="4" fill="none" stroke-dasharray="283" stroke-dashoffset="50" /></svg>
+                </div>
+            </div>
+            <div class="timer-btns">
+                <button class="m-btn btn-primary" id="mTimerToggle">Boshlash</button>
+                <button class="m-btn btn-secondary" id="mTimerReset">Qayta</button>
+            </div>
+        </section>
+
+        <section class="mobile-view" id="view-ai">
+            <h2 class="sec-title">AI Hub — Mentorlar 🧠</h2>
+            <div class="mentor-grid">
+               <div class="mentor-card"><div class="m-avatar">P</div><h4>Pifagor AI</h4><p>Matematika</p></div>
+               <div class="mentor-card"><div class="m-avatar english">N</div><h4>Native AI</h4><p>Ingliz tili</p></div>
+            </div>
+        </section>
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active" data-target="dashboard">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9z"/><path d="M9 22V12h6v10"/></svg>
+            <span>Asosiy</span>
+        </a>
+        <a href="#" class="nav-item" data-target="focus">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Fokus</span>
+        </a>
+        <a href="#" class="nav-item" data-target="ai">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/><path d="M21 12a9 9 0 1 1-9-9c1.69 0 3.33.47 4.74 1.35"/></svg>
+            <span>AI Hub</span>
+        </a>
+        <a href="#" class="nav-item" data-target="profile">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Profil</span>
+        </a>
+    </nav>
+
+    <script src="mobile.js"></script>
+</body>
+</html>

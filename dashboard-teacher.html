@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduAI — Teacher Hub</title>
+    <link rel="stylesheet" href="dashboard.css?v=18.0">
+</head>
+<body>
+<aside class="wow-sidebar">
+    <div style="margin-bottom:48px;">
+        <a href="index.html" style="font-size:18px; font-weight:700; color:#fff; text-decoration:none; letter-spacing:-0.5px;">EduAI</a>
+    </div>
+    <nav style="flex:1; display:flex; flex-direction:column;">
+        <div style="font-size:11px; color:var(--text-dim); font-weight:600; text-transform:uppercase; letter-spacing:1px; margin-bottom:8px; padding:0 16px;">Teacher Hub</div>
+        <a href="#" class="nav-link-wow active" data-view="home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <span>Analytics</span>
+        </a>
+        <a href="#" class="nav-link-wow" data-view="students">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            <span>Students</span>
+        </a>
+        <a href="#" class="nav-link-wow" data-view="lessons">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/></svg>
+            <span>Lesson Plans</span>
+        </a>
+        <a href="#" class="nav-link-wow" data-view="ai-lab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>Strategy AI</span>
+        </a>
+    </nav>
+    <div style="margin-top:auto; padding-top:24px; border-top:1px solid var(--glass-border);">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px;">
+            <div id="userInitials" style="width:32px; height:32px; background:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#000; font-weight:700; font-size:13px;">U</div>
+            <div>
+                <div id="userNameSidebar" style="font-size:13px; font-weight:600;">Ustoz</div>
+                <div style="font-size:11px; color:var(--text-dim);">Teacher</div>
+            </div>
+        </div>
+        <a href="index.html" style="color:var(--text-dim); font-size:13px; text-decoration:none; display:flex; align-items:center; gap:8px; padding:8px 0;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px; height:16px;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Sign out
+        </a>
+        <button onclick="toggleConfigModal(true)" class="btn-primary-wow" style="width:100%; padding:10px; margin-top:24px; border-radius:8px; font-size:13px; display:flex; align-items:center; justify-content:center; gap:8px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px; height:14px;"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            Neural Config
+        </button>
+    </div>
+</aside>
+
+<main>
+    <header style="display:flex; justify-content:space-between; align-items:center; margin-bottom:48px;">
+        <div>
+            <h1 id="userNameHeader" style="font-size:28px; font-weight:700; letter-spacing:-0.5px;">Ustoz Hub</h1>
+            <p style="font-size:14px; color:var(--text-dim); margin-top:4px;">Monitoring va AI-ga asoslangan ta'lim boshqaruvi</p>
+        </div>
+        <div style="display:flex; gap:12px;">
+            <button class="btn-secondary" style="padding:10px 20px; font-size:13px;">📅 Lesson Schedule</button>
+            <button class="btn-primary-wow" style="padding:10px 20px; font-size:13px;">+ New Material</button>
+        </div>
+    </header>
+
+    <div id="viewContainer">
+
+        <!-- 📊 ANALYTICS -->
+        <div class="view-section active" id="view-home">
+            <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:1px; background:var(--glass-border); border:1px solid var(--glass-border); border-radius:12px; overflow:hidden; margin-bottom:24px;">
+                <div style="background:var(--bg-base); padding:24px;">
+                    <div style="font-size:11px; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px; margin-bottom:12px;">Class Average</div>
+                    <div style="font-size:36px; font-weight:700; letter-spacing:-1px;">92%</div>
+                    <div style="font-size:11px; color:var(--c-green); margin-top:8px;">↑ 4% vs last project</div>
+                </div>
+                <div style="background:var(--bg-base); padding:24px;">
+                    <div style="font-size:11px; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px; margin-bottom:12px;">Active Students</div>
+                    <div style="font-size:36px; font-weight:700; letter-spacing:-1px;">24</div>
+                    <div style="font-size:11px; color:var(--text-dim); margin-top:8px;">89% attendance today</div>
+                </div>
+                <div style="background:var(--bg-base); padding:24px;">
+                    <div style="font-size:11px; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px; margin-bottom:12px;">At Risk</div>
+                    <div style="font-size:36px; font-weight:700; letter-spacing:-1px; color:#ff4444;">2</div>
+                    <div style="font-size:11px; color:#ff4444; margin-top:8px;">Needs immediate tutoring</div>
+                </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns: 2fr 1fr; gap:24px;">
+                <div class="wow-card" style="display:flex; flex-direction:column; justify-content:center;">
+                    <div style="font-size:11px; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px; margin-bottom:20px;">🤖 AI Performance Insight</div>
+                    <p style="font-size:18px; font-weight:500; line-height:1.5; margin-bottom:24px;">Bugungi dars samaradorligi o'tgan haftaga nisbatan 18% yuqori. O'quvchilar "Algebra" bo'limida eng yuqori faollikni ko'rsatishdi.</p>
+                    <div style="display:flex; gap:12px;">
+                        <button class="btn-primary-wow" onclick="switchView('ai-lab')" style="padding:14px 28px;">Generate Strategy Report</button>
+                        <button class="btn-secondary" style="padding:14px 28px;">View Detailed Stats</button>
+                    </div>
+                </div>
+
+                <div class="wow-card">
+                    <div style="font-size:11px; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px; margin-bottom:20px;">⚡ Quick Actions</div>
+                    <div style="display:flex; flex-direction:column; gap:10px;">
+                        <button class="btn-secondary" style="width:100%; justify-content:flex-start; height:48px; font-size:13px;">📝 Post Announcement</button>
+                        <button class="btn-secondary" style="width:100%; justify-content:flex-start; height:48px; font-size:13px;">📤 Assign Bulk Task</button>
+                        <button class="btn-secondary" style="width:100%; justify-content:flex-start; height:48px; font-size:13px;">💬 Message Parents</button>
+                        <button class="btn-secondary" style="width:100%; justify-content:flex-start; height:48px; font-size:13px;">📉 Performance Review</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wow-card" style="margin-top:24px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+                    <div style="font-size:11px; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px;">🔴 Live Class Status</div>
+                    <div style="font-size:12px; color:var(--c-green); display:flex; align-items:center; gap:6px;"><span class="status-dot"></span> 18 Students Online</div>
+                </div>
+                <div style="display:flex; gap:8px; overflow-x:auto; padding-bottom:12px;">
+                    <!-- Quick view of active student bubbles -->
+                    <div style="min-width:140px; background:rgba(34,197,94,0.05); padding:16px; border-radius:12px; border:1px solid rgba(34,197,94,0.1); text-align:center;">
+                        <div style="font-weight:700; margin-bottom:4px;">Nursulton</div>
+                        <div style="font-size:10px; color:var(--c-green);">Solving Math</div>
+                    </div>
+                    <div style="min-width:140px; background:rgba(255,255,255,0.03); padding:16px; border-radius:12px; border:1px solid rgba(255,255,255,0.05); text-align:center;">
+                        <div style="font-weight:700; margin-bottom:4px;">Jasur</div>
+                        <div style="font-size:10px; color:var(--text-dim);">IELTS Prep</div>
+                    </div>
+                    <div style="min-width:140px; background:rgba(255,255,255,0.03); padding:16px; border-radius:12px; border:1px solid rgba(255,255,255,0.05); text-align:center;">
+                        <div style="font-weight:700; margin-bottom:4px;">Malika</div>
+                        <div style="font-size:10px; color:var(--text-dim);">Reading</div>
+                    </div>
+                    <div style="min-width:140px; background:rgba(255,68,68,0.05); padding:16px; border-radius:12px; border:1px solid rgba(255,68,68,0.1); text-align:center;">
+                        <div style="font-weight:700; margin-bottom:4px;">Abdurauf</div>
+                        <div style="font-size:10px; color:#ff4444;">Inactive</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 👥 STUDENTS -->
+        <div class="view-section" id="view-students">
+            <div style="margin-bottom:32px; display:flex; justify-content:space-between; align-items:center;">
+                <div>
+                    <h2 style="font-size:22px; font-weight:600; letter-spacing:-0.3px;">Student Matrix</h2>
+                    <p style="font-size:14px; color:var(--text-dim); margin-top:4px;">Real-time performance tracking for every student</p>
+                </div>
+                <div style="display:flex; gap:10px;">
+                    <input type="text" class="haad-input" placeholder="Search student..." style="width:240px; margin-top:0;">
+                    <button class="btn-secondary" style="padding:10px 20px;">Filter</button>
+                </div>
+            </div>
+            <div class="wow-card" style="padding:0; overflow:hidden;">
+                <div style="padding:16px 24px; border-bottom:1px solid var(--glass-border); display:grid; grid-template-columns: 1fr 100px 100px 150px 120px; font-size:11px; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px;">
+                    <span>Student</span><span>Mastery</span><span>Streak</span><span>AI Status</span><span>Action</span>
+                </div>
+                <div style="padding:18px 24px; border-bottom:1px solid var(--glass-border); display:grid; grid-template-columns: 1fr 100px 100px 150px 120px; align-items:center;">
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <div style="width:32px; height:32px; background:var(--c-green); border-radius:50%; display:flex; align-items:center; justify-content:center; color:#000; font-weight:700; font-size:11px;">NA</div>
+                        <div style="font-weight:600;">Nursulton Alimov</div>
+                    </div>
+                    <div style="font-weight:700;">98%</div>
+                    <div style="color:var(--text-dim);">14 days</div>
+                    <div><span style="font-size:11px; background:rgba(34,197,94,0.1); color:var(--c-green); padding:4px 10px; border-radius:100px;">Excellent</span></div>
+                    <button class="btn-secondary" style="padding:4px 12px; font-size:11px;">Analyze</button>
+                </div>
+                <div style="padding:18px 24px; border-bottom:1px solid var(--glass-border); display:grid; grid-template-columns: 1fr 100px 100px 150px 120px; align-items:center;">
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <div style="width:32px; height:32px; background:#ffd700; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#000; font-weight:700; font-size:11px;">JR</div>
+                        <div style="font-weight:600;">Jasur Rahmonov</div>
+                    </div>
+                    <div style="font-weight:700;">74%</div>
+                    <div style="color:var(--text-dim);">3 days</div>
+                    <div><span style="font-size:11px; background:rgba(255,200,0,0.1); color:#ffd700; padding:4px 10px; border-radius:100px;">Attention</span></div>
+                    <button class="btn-secondary" style="padding:4px 12px; font-size:11px;">Assign Task</button>
+                </div>
+                <div style="padding:18px 24px; display:grid; grid-template-columns: 1fr 100px 100px 150px 120px; align-items:center;">
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <div style="width:32px; height:32px; background:#ff4444; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:11px;">JA</div>
+                        <div style="font-weight:600;">Jamshid Aliyev</div>
+                    </div>
+                    <div style="font-weight:700; color:#ff4444;">58%</div>
+                    <div style="color:var(--text-dim);">1 day</div>
+                    <div><span style="font-size:11px; background:rgba(255,68,68,0.1); color:#ff4444; padding:4px 10px; border-radius:100px;">At Risk</span></div>
+                    <button class="btn-primary-wow" style="padding:4px 12px; font-size:11px; background:#ff4444; color:#fff; box-shadow:none;">Urgent Hub</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 📚 LESSON PLANS -->
+        <div class="view-section" id="view-lessons">
+            <div style="margin-bottom:32px;">
+                <h2 style="font-size:22px; font-weight:600;">Lesson Plans</h2>
+                <p style="font-size:14px; color:var(--text-dim); margin-top:4px;">AI-generated and adaptive lesson plans</p>
+            </div>
+            <div class="wow-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:20px; border-bottom:1px solid var(--glass-border); margin-bottom:20px;">
+                    <div><div style="font-weight:600; font-size:16px;">Algebra — Chapter 7</div><div style="font-size:13px; color:var(--text-dim); margin-top:4px;">Functions and Equations · 45 min</div></div>
+                    <button class="btn-secondary" style="padding:8px 16px; font-size:13px;">View Plan</button>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <div><div style="font-weight:600; font-size:16px;">English — Academic Writing</div><div style="font-size:13px; color:var(--text-dim); margin-top:4px;">IELTS Task 2 · 60 min</div></div>
+                    <button class="btn-secondary" style="padding:8px 16px; font-size:13px;">View Plan</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 🤖 AI LAB -->
+        <div class="view-section" id="view-ai-lab">
+            <div style="margin-bottom:32px;">
+                <h2 style="font-size:22px; font-weight:600;">Strategy AI</h2>
+                <p style="font-size:14px; color:var(--text-dim); margin-top:4px;">Get data-driven teaching strategies from Gemini 1.5</p>
+            </div>
+            <div class="wow-card" style="height:580px; display:flex; flex-direction:column; padding:0; overflow:hidden;">
+                <div style="padding:20px 24px; border-bottom:1px solid var(--glass-border); display:flex; justify-content:space-between; align-items:center;">
+                    <div style="font-size:14px; font-weight:600;">Neural Processor <span style="font-size:12px; color:#6b7280; font-weight:400;">&middot; EduAI Core v16.3</span></div>
+<div style="font-size:12px; color:var(--text-dim);">Online</div>
+                </div>
+                <div style="flex:1; padding:32px; overflow-y:auto; display:flex; flex-direction:column;" id="wowChatArea"></div>
+                <div style="padding:20px 24px; border-top:1px solid var(--glass-border); display:flex; gap:12px;">
+                    <input type="text" id="chatInput" class="haad-input" style="flex:1;" placeholder="Ask about students, strategies, lesson plans...">
+                    <button class="btn-primary-wow" id="sendBtn" style="padding:0 24px;">Send</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<div id="configModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.9); backdrop-filter:blur(10px); z-index:10000; align-items:center; justify-content:center;">
+    <div class="wow-card" style="width:100%; max-width:440px; padding:40px;">
+        <h2 style="font-size:20px; font-weight:700; margin-bottom:12px;">Neural Config</h2>
+        <input type="text" id="personalKeyInput" class="haad-input" placeholder="AIzaSy...">
+        <div style="display:flex; gap:12px; margin-top:32px;">
+            <button class="btn-primary-wow" onclick="savePersonalKey()" style="flex:1;">Saqlash</button>
+            <button class="btn-secondary" onclick="toggleConfigModal(false)" style="flex:1;">Yopish</button>
+        </div>
+        <button onclick="clearPersonalKey()" style="width:100%; margin-top:16px; background:none; border:none; color:#ff4444; font-size:11px; cursor:pointer; text-decoration:underline;">Reset Key</button>
+    </div>
+</div>
+<script src="dashboard.js?v=18.5"></script>
+<script>
+    // Initialize role
+    localStorage.setItem('eduai_role', 'teacher');
+    
+    // Check if user name exists, otherwise set default
+    if (!localStorage.getItem('eduai_user')) {
+        localStorage.setItem('eduai_user', 'Ustoz');
+    }
+
+    // Interactive Student Matrix Analysis
+    document.querySelectorAll('.btn-secondary').forEach(btn => {
+        if (btn.innerText === 'Analyze') {
+            btn.addEventListener('click', () => {
+                const row = btn.closest('div[style*="grid-template-columns"]');
+                const name = row.querySelector('div[style*="font-weight:600"]').innerText;
+                const mastery = row.querySelector('div[style*="font-weight:700"]').innerText;
+                
+                // Switch to AI Lab
+                switchView('ai-lab');
+                
+                // Pre-fill prompt
+                const input = document.getElementById('chatInput');
+                if (input) {
+                    input.value = `${name} haqida tahlil bering. Uning o'zlashtirishi ${mastery}. Qaysi mavzularda yordam kerak?`;
+                    input.focus();
+                }
+            });
+        }
+    });
+
+    // Initial AI Lab Welcome
+    window.addEventListener('load', () => {
+        const area = document.getElementById('wowChatArea');
+        if (area && area.children.length === 0) {
+            const div = document.createElement('div');
+            div.className = 'ai-bubble';
+            div.innerHTML = '<strong>Strategy AI</strong>Xush kelibsiz, Ustoz. Bugun qaysi o\'quvchi yoki sinf strategiyasini tahlil qilamiz?';
+            area.appendChild(div);
+        }
+    });
+</script>
